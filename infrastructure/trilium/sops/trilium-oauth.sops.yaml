@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: trilium-oauth
+    namespace: trilium
+type: Opaque
+stringData:
+    TRILIUM_MULTIFACTORAUTHENTICATION_OAUTHCLIENTSECRET: ENC[AES256_GCM,data:/FXDIL/sWRFpVnzVF9+A/ijk6U6X9PB9bmzkbpybwnjzZcKcwCoVFuRWAoTfIN+2NzRKiGJ4LQbWHOgpiw4pgg==,iv:Sxb6RNo59+jheGQKa2AJErvcdCyr1/2GFGESQA7/wxg=,tag:V4emS1xff27Md3dBlvv+ZQ==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSAxMXdlTExVM0JQODZ6TEZ6
+            MCtQZC9TOWU0TXlKaHZIcEx2M2E0czhSam1BCmVDUTJoSnN0Yk1QeVVSQTVmNTYx
+            YmxGVlRxWE5OcVFscmc3M3FGSThkc3cKLS0tIFoyT2FUajVkNUg4WXZqcUtyM2Rl
+            WXpHNkJkTlZsYnpINmw1Z2o3QThmdjgKBT2BFOfmFfEMIzbPXA7gATE3kdQLWk/b
+            HY/ur2BrLLW4FC7cl+B3fzg3ZZt8+TGUwfBtNLyaq9AaUszWKZYKqQ==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1cvy20mfzvc3srvthjn2j6csszcznlzngdfnjpt0zrxq93jx2nvfqr5zyt5
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-14T23:52:49Z"
+    mac: ENC[AES256_GCM,data:i/roBcyZaIX6asYmgCAeNYEcs3/YW3EimYh/0HrQzK8CtWxCcM221EOfBc/LHiZ/He40zeof4YeIQio71G3brlci6CmUUwdIfa60oUmNbdMaZWK6/w7h2fdZGJU/dVlwAO/I7gjDL82NSbLJg9R7MlwfaoM337oTMFQ75RvVrnA=,iv:+8Axzx5TNe35iWLQpRprRuFFHyA9obpIy/7TEEwCj0k=,tag:7Uzn9O9QCZJSXetj4BkrqA==,type:str]
+    version: 3.13.3
