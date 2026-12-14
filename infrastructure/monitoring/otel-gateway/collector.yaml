@@ -39,9 +39,16 @@ spec:
           metadata:
             - k8s.namespace.name
             - k8s.pod.name
+            - k8s.pod.uid
             - k8s.container.name
             - k8s.node.name
             - k8s.deployment.name
+        pod_association:
+          - sources:
+              - from: resource_attribute
+                name: k8s.pod.uid
+          - sources:
+              - from: connection
       resource/cluster:
         attributes:
           - key: cluster.name
@@ -61,6 +68,16 @@ spec:
           initial_interval: 5s
           max_interval: 30s
           max_elapsed_time: 300s
+      # Loki native OTLP ingestion endpoint (http://<host>:3100/otlp/v1/logs).
+      otlphttp/loki:
+        endpoint: http://192.168.4.83:3100/otlp
+        tls:
+          insecure: true
+        retry_on_failure:
+          enabled: true
+          initial_interval: 5s
+          max_interval: 30s
+          max_elapsed_time: 300s
     service:
       pipelines:
         metrics:
@@ -73,6 +90,16 @@ spec:
             - batch
           exporters:
             - prometheusremotewrite
+        logs:
+          receivers:
+            - otlp
+          processors:
+            - memory_limiter
+            - k8sattributes
+            - resource/cluster
+            - batch
+          exporters:
+            - otlphttp/loki
       telemetry:
         metrics:
           readers:

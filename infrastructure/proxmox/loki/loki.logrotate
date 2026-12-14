@@ -1,0 +1,10 @@
+/var/log/loki/*.log {
+    weekly
+    rotate 4
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+    create 0640 loki loki
+}

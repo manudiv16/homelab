@@ -15,6 +15,17 @@ spec:
       cpu: 500m
       memory: 600Mi
 
+  # HostPath mount for container logs read by the filelog receiver.
+  volumes:
+    - name: varlogpods
+      hostPath:
+        path: /var/log/pods
+        type: Directory
+  volumeMounts:
+    - name: varlogpods
+      mountPath: /var/log/pods
+      readOnly: true
+
   config:
     receivers:
       # ── Existing receivers (unchanged) ──
@@ -33,6 +44,22 @@ spec:
         metrics:
           container.cpu.usage:
             enabled: true
+      # Container logs from /var/log/pods written by containerd (CRI).
+      # The container operator parses CRI lines and derives k8s.* resource
+      # attributes (namespace, pod, uid, container) from the file path.
+      filelog:
+        include:
+          - /var/log/pods/*/*/*.log
+        exclude:
+          - /var/log/pods/monitoring_collector-daemonset-*/*/*.log
+        include_file_path: true
+        start_at: beginning
+        operators:
+          - type: container
+            id: container-parser
+            format: containerd
+            add_metadata_from_filepath: true
+            on_error: send_quiet
 
     extensions: {}
 
@@ -50,9 +77,16 @@ spec:
           metadata:
             - k8s.namespace.name
             - k8s.pod.name
+            - k8s.pod.uid
             - k8s.container.name
             - k8s.node.name
             - k8s.deployment.name
+        pod_association:
+          - sources:
+              - from: resource_attribute
+                name: k8s.pod.uid
+          - sources:
+              - from: connection
       resource/cluster:
         attributes:
           - key: cluster.name
@@ -72,6 +106,16 @@ spec:
           receivers:
             - hostmetrics
             - kubeletstats
+          processors:
+            - memory_limiter
+            - k8sattributes
+            - resource/cluster
+            - batch
+          exporters:
+            - otlp
+        logs:
+          receivers:
+            - filelog
           processors:
             - memory_limiter
             - k8sattributes

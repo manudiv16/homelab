@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: grafana-operator
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "4"
+spec:
+  project: default
+  source:
+    # Vendored upstream release manifest v5.26.0 (CRDs + RBAC + Deployment).
+    # https://github.com/grafana/grafana-operator/releases/download/v5.26.0/kustomize-cluster_scoped.yaml
+    repoURL: https://github.com/manudiv16/homelab.git
+    targetRevision: main
+    path: infrastructure/grafana-operator-manifest
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: grafana
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

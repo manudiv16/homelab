@@ -1,0 +1,21 @@
+apiVersion: grafana.integreatly.org/v1beta1
+kind: Grafana
+metadata:
+  name: grafana
+  namespace: grafana
+  labels:
+    dashboards: grafana
+spec:
+  config:
+    analytics:
+      reporting_enabled: "false"
+      check_for_updates: "false"
+    log:
+      mode: console
+      level: info
+  service:
+    metadata:
+      annotations:
+        metallb.universe.tf/loadBalancerIPs: 192.168.4.212
+    spec:
+      type: LoadBalancer

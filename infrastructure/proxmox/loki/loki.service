@@ -1,0 +1,19 @@
+[Unit]
+Description=Grafana Loki (single binary)
+Documentation=https://grafana.com/docs/loki/latest/
+After=network-online.target time-sync.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=loki
+Group=loki
+ExecStart=/usr/local/bin/loki -config.file=/etc/loki/loki.yaml
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=65536
+StandardOutput=append:/var/log/loki/loki.log
+StandardError=append:/var/log/loki/loki.log
+
+[Install]
+WantedBy=multi-user.target
