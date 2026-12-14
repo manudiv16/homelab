@@ -20,7 +20,7 @@ spec:
             size: 5Gi
         configini:
           network:
-            trustedReverseProxy: true
+            trustedReverseProxy: "10.42.0.0/16"
         controllers:
           main:
             containers:
@@ -30,7 +30,6 @@ spec:
                   TRILIUM_MULTIFACTORAUTHENTICATION_OAUTHCLIENTID: "745787d45d75d68f65200c6ef37a46324e4faba4494bb00aeb339daa520bd2c8"
                   TRILIUM_MULTIFACTORAUTHENTICATION_OAUTHISSUERBASEURL: "https://manudev.cloudflareaccess.com/cdn-cgi/access/sso/oidc/745787d45d75d68f65200c6ef37a46324e4faba4494bb00aeb339daa520bd2c8/.well-known/openid-configuration"
                   TRILIUM_MULTIFACTORAUTHENTICATION_OAUTHISSUERNAME: "Cloudflare Access"
-                  TRILIUM_NETWORK_TRUSTEDREVERSEPROXY: "true"
                 envFrom:
                   - secret: trilium-oauth
         ingress:
