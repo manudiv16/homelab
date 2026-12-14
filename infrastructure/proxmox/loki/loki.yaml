@@ -5,6 +5,8 @@ server:
   http_listen_port: 3100
   grpc_listen_address: 0.0.0.0
   grpc_listen_port: 9096
+  grpc_server_max_recv_msg_size: 67108864
+  grpc_server_max_send_msg_size: 67108864
   log_level: info
 
 common:

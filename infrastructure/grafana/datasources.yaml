@@ -4,6 +4,7 @@ metadata:
   name: prometheus
   namespace: grafana
 spec:
+  resyncPeriod: 30s
   instanceSelector:
     matchLabels:
       dashboards: grafana
@@ -24,6 +25,7 @@ metadata:
   name: loki
   namespace: grafana
 spec:
+  resyncPeriod: 30s
   instanceSelector:
     matchLabels:
       dashboards: grafana

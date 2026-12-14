@@ -33,6 +33,11 @@ spec:
         timeout: 10s
         send_batch_size: 10000
         send_batch_max_size: 15000
+      # Smaller batches for logs so OTLP requests stay below Loki's message limit.
+      batch/logs:
+        timeout: 5s
+        send_batch_size: 2000
+        send_batch_max_size: 4000
       k8sattributes:
         auth_type: serviceAccount
         extract:
@@ -97,7 +102,7 @@ spec:
             - memory_limiter
             - k8sattributes
             - resource/cluster
-            - batch
+            - batch/logs
           exporters:
             - otlphttp/loki
       telemetry:
