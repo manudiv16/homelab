@@ -7,7 +7,7 @@ spec:
   mode: statefulset
   replicas: 1
   serviceAccount: otel-collector-gateway
-  image: otel/opentelemetry-collector-contrib:0.123.0
+  image: otel/opentelemetry-collector-contrib:0.167.0
   resources:
     requests:
       cpu: 250m
@@ -16,9 +16,6 @@ spec:
       memory: 1Gi
   targetAllocator:
     enabled: false
-  env:
-    - name: ENABLE_FEATURE_GATES
-      value: receiver.kubeletstats.enableCPUUsageMetrics=true
   config:
     receivers:
       otlp:
@@ -78,4 +75,9 @@ spec:
             - prometheusremotewrite
       telemetry:
         metrics:
-          address: 0.0.0.0:8888
+          readers:
+            - pull:
+                exporter:
+                  prometheus:
+                    host: 0.0.0.0
+                    port: 8888

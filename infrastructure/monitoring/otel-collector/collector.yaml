@@ -6,7 +6,7 @@ metadata:
 spec:
   mode: daemonset
   serviceAccount: otel-collector-daemonset
-  image: otel/opentelemetry-collector-contrib:0.123.0
+  image: otel/opentelemetry-collector-contrib:0.167.0
   resources:
     requests:
       cpu: 150m
@@ -31,14 +31,6 @@ spec:
         endpoint: ${env:K8S_NODE_NAME}:10250
         insecure_skip_verify: true
         metrics:
-          # Disable deprecated cpu.utilization metrics — replaced by cpu.usage.
-          container.cpu.utilization:
-            enabled: false
-          k8s.node.cpu.utilization:
-            enabled: false
-          k8s.pod.cpu.utilization:
-            enabled: false
-          # Enable the new cpu.usage metric.
           container.cpu.usage:
             enabled: true
 
@@ -89,4 +81,9 @@ spec:
             - otlp
       telemetry:
         metrics:
-          address: 0.0.0.0:8888
+          readers:
+            - pull:
+                exporter:
+                  prometheus:
+                    host: 0.0.0.0
+                    port: 8888

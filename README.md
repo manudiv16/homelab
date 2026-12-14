@@ -29,8 +29,10 @@ ansible-playbook k3s-ansible/site.yml
 # Set kubeconfig
 export KUBECONFIG=~/.kube/config.k3s-homelab
 
-# Install ArgoCD
-kubectl apply -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+# Install ArgoCD (pinned manifest vendored in repo)
+kubectl apply -f bootstrap/argocd/install.yaml
+# Expose the UI with MetalLB
+kubectl apply -f bootstrap/argocd/argocd-server-service.yaml
 
 # Update repoURL in bootstrap and apps manifests
 # Then bootstrap the app-of-apps
