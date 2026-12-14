@@ -1,0 +1,56 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: trilium
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "5"
+spec:
+  project: default
+  source:
+    # Official chart: https://github.com/TriliumNext/helm-charts
+    repoURL: https://triliumnext.github.io/helm-charts
+    chart: trilium
+    targetRevision: "2.0.0"
+    helm:
+      releaseName: trilium
+      values: |
+        persistence:
+          data:
+            size: 5Gi
+        configini:
+          network:
+            trustedReverseProxy: true
+        controllers:
+          main:
+            containers:
+              trilium:
+                env:
+                  TRILIUM_MULTIFACTORAUTHENTICATION_OAUTHBASEURL: "https://trilium.manudev.dev"
+                  TRILIUM_MULTIFACTORAUTHENTICATION_OAUTHCLIENTID: "745787d45d75d68f65200c6ef37a46324e4faba4494bb00aeb339daa520bd2c8"
+                  TRILIUM_MULTIFACTORAUTHENTICATION_OAUTHISSUERBASEURL: "https://manudev.cloudflareaccess.com/cdn-cgi/access/sso/oidc/745787d45d75d68f65200c6ef37a46324e4faba4494bb00aeb339daa520bd2c8/.well-known/openid-configuration"
+                  TRILIUM_MULTIFACTORAUTHENTICATION_OAUTHISSUERNAME: "Cloudflare Access"
+                  TRILIUM_NETWORK_TRUSTEDREVERSEPROXY: "true"
+                envFrom:
+                  - secret: trilium-oauth
+        ingress:
+          main:
+            enabled: true
+            className: cloudflare-tunnel
+            hosts:
+              - host: trilium.manudev.dev
+                paths:
+                  - path: /
+                    pathType: Prefix
+                    service:
+                      identifier: main
+                      port: http
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: trilium
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
