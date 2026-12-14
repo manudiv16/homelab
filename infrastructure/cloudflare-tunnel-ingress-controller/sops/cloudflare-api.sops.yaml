@@ -6,6 +6,7 @@ metadata:
 type: Opaque
 stringData:
     api-token: ENC[AES256_GCM,data:yDeYQXkfWzBihYetI8MPNc532R0VgPJOFR2ho78WKaTXd6+xxogCMX2BEaRRG2q5x0WlyaT2DOI1zgEz9aMZpRseI2AcK96xDbZrmkQNoLAAshRGNC3LxMchTnLt2cUWs5rDqtE/k3Szcd/KxRkdJPnZoVgH8Y+UWe7Yffil66kmIN+ZaZ8ru++Ilrg+dEThsUmubgU4VUhOxETISnSDJM/bSOkv/42UPXOItYyz4DJ4Jpumm8cAmA==,iv:FwvBrYmm5jShIuGNWFT9oKH9bccDphbI1nCsSUNnvAA=,tag:6puvYFA7OwwdHoQKKczRKg==,type:str]
+    api-token: ENC[AES256_GCM,data:FDDluYupbvOD1KKmODdX3xHEhQ6WpBTs67ZQA6dQVT4u073pmLfSpi4zaq/oyyhLmaiyuAw=,iv:9xHFp7s+i40H9bMutqaTXUL4XWmqNaa8c2JNn31GfV4=,tag:pgIYYbrtHLAsCbMRf0dhZQ==,type:str]
     cloudflare-account-id: ENC[AES256_GCM,data:uFv8JumM6tM0z00ff4M0KBK11Gt6h4pPgQ1TkqFHI70=,iv:iR75NtjfZzWSAhGohFkG0OStW52S3l1vpwRDYQs9mZI=,tag:tp2FS1uKcvDKqKin6VGemQ==,type:str]
     cloudflare-tunnel-name: ENC[AES256_GCM,data:u+owabbhVg==,iv:Mbge/R8YArFtEiUYWHZum9mXTEsePCB9L0oYLrgMVuM=,tag:4L9bGSZLD4jrydTuxF/DEQ==,type:str]
 sops:
@@ -22,4 +23,6 @@ sops:
     encrypted_regex: ^(data|stringData)$
     lastmodified: "2026-12-14T22:29:20Z"
     mac: ENC[AES256_GCM,data:hvIUThKbCBGZdhIHMBupjmRGi3JVnNhbHltBRixyY/LcQHF6AMP0ebHtoURwEkRFnHqn9VGmd1OOrRvby3aqLVPeIvXo3Ey1NtDce6oYgoslFZE+qbdt+mXKhoIL5eSs6/ekXMl1alTgGQ8NkCNvG9d3JdZrUvyBn28ne9oMm/E=,iv:pWIQRBb8XCwHHUfWHTOyU3Gsg0GZrTioShVrT0fwqm8=,tag:OGfLVqAi43rIybykJj4cjA==,type:str]
+    lastmodified: "2026-12-14T22:34:44Z"
+    mac: ENC[AES256_GCM,data:45ATPSJLKJMNcobwk30PkmzRIwsz55VRVM5wl3X4tvnPEhht96Zij+e1IlX9q8Da21EY2ImvImsO3idewIAlkP+FmR3AdTxqpiEn2MhypVvKOsTtZPkSF9m8U/DK6j3Ir9IRIw7LsBc07WPtzvq6ARHeT1lJfjzDZR54w2oL7+I=,iv:GaT4gsynaI6fqcWGdcmH57XCBjY2LzI/TLNP0pcYDm0=,tag:MKivx+hcJBRpTKFylgPFlQ==,type:str]
     version: 3.13.3
