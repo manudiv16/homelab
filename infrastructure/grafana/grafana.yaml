@@ -13,6 +13,11 @@ spec:
     log:
       mode: console
       level: info
+    plugins:
+      # Grafana 13 background installer cannot update bundled plugins in a
+      # read-only root filesystem and leaves Prometheus/Loki unregistered.
+      preinstall_disabled: "true"
+      preinstall_auto_update: "false"
   service:
     metadata:
       annotations:
