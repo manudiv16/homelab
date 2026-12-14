@@ -14,9 +14,10 @@ spec:
       mode: console
       level: info
     plugins:
-      # Grafana 13 background installer cannot update bundled plugins in a
-      # read-only root filesystem and leaves Prometheus/Loki unregistered.
-      preinstall_disabled: "true"
+      # Keep preinstall enabled so Grafana's default apps (metrics/logs
+      # drilldown) are installed into the writable plugins emptyDir, but
+      # never auto-update bundled plugins on the read-only root filesystem.
+      preinstall_disabled: "false"
       preinstall_auto_update: "false"
   service:
     metadata:
