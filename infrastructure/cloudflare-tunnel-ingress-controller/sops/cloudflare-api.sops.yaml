@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: cloudflare-api
+    namespace: cloudflare-tunnel-ingress-controller
+type: Opaque
+stringData:
+    api-token: ENC[AES256_GCM,data:kKXH1/Ej3e8DIh0qo7NH9umZf2W5aRg9XbIVWXVj5rB7/ao=,iv:aNj4EgjlkRFVBzR106zfhXNIZSfM4a/ffxWD50iyMAY=,tag:Ctma06OzCKeZM093QaWSuw==,type:str]
+    cloudflare-account-id: ENC[AES256_GCM,data:JN9yvC3LuQSpVw5olTV7pmik6eOShXyVCxwpb8syqFGkn/jd,iv:tImX5DGe2dtloHWgBDrOBkVkeSst2qPJFWaFgN/i/fI=,tag:4t6Y5izNVCx6US5VZnlwTA==,type:str]
+    cloudflare-tunnel-name: ENC[AES256_GCM,data:CuaUxK8p4fFyjpOblW05iIj+7kka0uz0yFU=,iv:a4nzn+yzjiN04CB5TdmHvWVVWmiWHA9X9hekxoJCNas=,tag:JselnszwoeOCtf52i+8CuQ==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBJUHB6MktkbGE3bVE4NXdX
+            V05Ia1M4OFdDM3R6Vnlkc2twRU1ERXovdEJBCkNRVjFjcHU0TmZhS2ZwWm16SjBv
+            RjNoZmd3TFkvVjFYT2dhNHhPMVJvRVUKLS0tIDV6Z1JvaDZhODdOK3pyajM0b0pK
+            ZWlMTzU3WXdTRVhLenVDaXAvM3AxYVEK08lvuN8GJGGmIpQUCohbl6zOeM+iu/IH
+            gixvY1+0fAG57oLfhFBqR8hBxv1/zitPsYs4EFCaJNZkZ/3pSE4guA==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1cvy20mfzvc3srvthjn2j6csszcznlzngdfnjpt0zrxq93jx2nvfqr5zyt5
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-14T21:08:47Z"
+    mac: ENC[AES256_GCM,data:+uG80R9o17+64fxvxmfn/ZewnHVTq+EO1QIc4PSXURXGHpAfXNID0XDmcpUJcBBQRhgBXLgeCLncIri5jycT/vxEiMSzwVboCtSx00lynhu44v1iPIe64b5rVHUVWauXg5WptkAHcwWExvsVesz7D+7XpfAguty5n5DUjHvRcFc=,iv:dFvTTpjpWpV8oZNkBf7GvBVuiBkTGxQY6/kIuVIV594=,tag:jAgNb5i2AYc5ifJs/VOSow==,type:str]
+    version: 3.13.3

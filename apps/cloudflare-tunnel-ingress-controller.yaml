@@ -1,0 +1,33 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cloudflare-tunnel-ingress-controller
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+spec:
+  project: default
+  source:
+    # Upstream Helm chart: https://github.com/STRRL/cloudflare-tunnel-ingress-controller
+    # Credentials live in the pre-created Secret `cloudflare-api` (not committed).
+    repoURL: https://helm.strrl.dev
+    chart: cloudflare-tunnel-ingress-controller
+    targetRevision: "0.1.0"
+    helm:
+      releaseName: cloudflare-tunnel-ingress-controller
+      values: |
+        cloudflare:
+          secretRef:
+            name: cloudflare-api
+            accountIDKey: cloudflare-account-id
+            tunnelNameKey: cloudflare-tunnel-name
+            apiTokenKey: api-token
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: cloudflare-tunnel-ingress-controller
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
