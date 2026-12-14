@@ -14,7 +14,7 @@ Plus the Cloudflare Account ID and a tunnel name (created automatically if it do
 
 ## 1. Set the credentials Secret
 
-`sops/cloudflare-api.sops.yaml` is encrypted with SOPS (age) and committed to Git. ArgoCD Application `apps/cloudflare-api-secret.yaml` decrypts it via KSOPS and applies it in namespace `cloudflare-tunnel-ingress-controller` (sync-wave 2).
+`sops/cloudflare-api.sops.yaml` is encrypted with SOPS (age) and committed to Git. ArgoCD Application `apps/cloudflare-api-sops.yaml` decrypts it via KSOPS and applies it in namespace `cloudflare-tunnel-ingress-controller` (sync-wave 2).
 
 The committed file currently contains placeholders. Set the real values (SOPS opens `$EDITOR`; the age key is at `~/.config/sops/age/keys.txt`):
 
