@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: dozzle
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/name: dozzle
+spec:
+  type: LoadBalancer
+  selector:
+    app.kubernetes.io/name: dozzle
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+      protocol: TCP
