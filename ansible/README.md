@@ -54,7 +54,7 @@ Set with: `export KUBECONFIG=~/.kube/config.k3s-homelab`
 
 ## Key Config
 
-- **k3s**: v1.35.5+k3s1 (stable)
+- **k3s**: v1.37.3+k3s1 (stable)
 - **CNI**: Flannel (eth0)
 - **LoadBalancer**: MetalLB v0.15.3 (Layer2, range 192.168.4.210-220)
 - **Ingress**: Traefik disabled (deploy separately via ArgoCD)

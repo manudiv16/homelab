@@ -1,5 +1,5 @@
 ---
-k3s_version: v1.35.5+k3s1
+k3s_version: v1.37.3+k3s1
 
 # SSH user for k3s nodes (created during LXC provisioning)
 ansible_user: ansibleuser
