@@ -25,6 +25,9 @@ spec:
           main:
             containers:
               trilium:
+                image:
+                  # v0.108.1 = sync protocol 41 (chart 2.0.0 pins outdated v0.104.0 / sync 39)
+                  tag: v0.108.1
                 env:
                   TRILIUM_MULTIFACTORAUTHENTICATION_OAUTHBASEURL: "https://trilium.manudev.dev"
                   TRILIUM_MULTIFACTORAUTHENTICATION_OAUTHCLIENTID: "745787d45d75d68f65200c6ef37a46324e4faba4494bb00aeb339daa520bd2c8"
