@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: coredns-custom
+  namespace: kube-system
+data:
+  # K3s merges *.override into the .:53 Corefile block before the default
+  # `forward . /etc/resolv.conf`. The node resolver (192.168.4.1) does not
+  # answer DNS queries from pod IPs, so pods fail to resolve external names.
+  public.override: |
+    forward . 1.1.1.1 8.8.8.8
